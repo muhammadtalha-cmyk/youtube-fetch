@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply box-border; }
+  html { scroll-behavior: smooth; }
+  ::selection { @apply bg-accent/30 text-white; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6d8cff, #3fe0d0);
+    border-radius: 999px;
+    border: 2px solid #05070c;
+    background-clip: padding-box;
+  }
+  * { scrollbar-width: thin; scrollbar-color: #6d8cff transparent; }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-panel border border-border backdrop-blur-2xl;
+  }
+  .glass-card {
+    @apply bg-panel border border-border rounded-2xl backdrop-blur-xl shadow-card;
+  }
+  .input-base {
+    @apply bg-panel-solid border border-border rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all;
+  }
+  .input-base:focus {
+    @apply border-accent ring-4 ring-accent/15;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #ffffff 10%, #b9c2e0 60%, #8fa5ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .bg-shimmer {
+    background: linear-gradient(100deg, rgba(255,255,255,0.04) 30%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+.reduce-motion, .reduce-motion * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
